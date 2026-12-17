@@ -32,25 +32,29 @@
     .aero-window h2,.cta-section h2{font-family:'Cinzel',serif;color:#fff4db;font-size:1.8rem;margin-bottom:12px;text-align:center;text-shadow:0 2px 6px rgba(26,5,4,.85),0 0 18px rgba(245,130,32,.42);position:relative;z-index:1}
     .aero-window>p,.cta-section p{color:#ffd27d;font-size:1.05rem;font-weight:500;text-shadow:0 1px 4px rgba(26,5,4,.65);position:relative;z-index:1}
     .aero-window>p{text-align:center;margin-bottom:22px}
+    .media-heading{font-family:'Cinzel',serif;color:#fff4db;font-size:1.3rem;margin:26px 0 14px;text-shadow:0 2px 6px rgba(26,5,4,.85);position:relative;z-index:1}
     .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;position:relative;z-index:1;margin-bottom:32px}
     .card{background:linear-gradient(180deg,rgba(255,248,232,.96) 0%,rgba(255,233,194,.86) 55%,rgba(255,210,125,.74) 100%);padding:25px;border-radius:16px;border:2px solid rgba(255,210,125,.98);box-shadow:0 12px 24px rgba(20,3,2,.42),0 3px 6px rgba(245,130,32,.35),inset 0 2px 6px #fff8e8,inset 0 -5px 12px rgba(168,24,18,.24);transition:all .3s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:visible}
     .card::before{content:'';position:absolute;top:0;left:0;right:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.14) 100%);border-radius:14px 14px 60% 60% / 14px 14px 32% 32%;pointer-events:none}
-    .card::after,.photo-frame::after,.cta-section::after{content:'';position:absolute;left:6%;right:6%;bottom:-18px;height:16px;border-radius:50%;background:linear-gradient(180deg,rgba(255,210,125,.48) 0%,rgba(217,78,31,.22) 58%,transparent 100%);filter:blur(3.5px);pointer-events:none;transition:all .3s ease}
+    .card::after,.photo-frame::after,.video-frame::after,.cta-section::after{content:'';position:absolute;left:6%;right:6%;bottom:-18px;height:16px;border-radius:50%;background:linear-gradient(180deg,rgba(255,210,125,.48) 0%,rgba(217,78,31,.22) 58%,transparent 100%);filter:blur(3.5px);pointer-events:none;transition:all .3s ease}
     .card:hover{transform:translateY(-6px) scale(1.03);background:linear-gradient(180deg,rgba(255,255,255,.99) 0%,rgba(255,244,219,.95) 55%,rgba(255,198,107,.88) 100%);border-color:#fff4db;box-shadow:0 18px 34px rgba(217,78,31,.38),0 0 20px rgba(255,210,125,.62),inset 0 2px 7px #fff8e8,inset 0 -5px 12px rgba(168,24,18,.3)}
     .card:hover::after{bottom:-22px;background:linear-gradient(180deg,rgba(255,210,125,.68) 0%,rgba(217,78,31,.3) 62%,transparent 100%)}
     .card h3{font-family:'Cinzel',serif;color:#6e0c09;margin-bottom:10px;font-size:1.2rem;position:relative;z-index:1}
     .card p{color:#2b0806;font-size:.95rem;text-align:left;line-height:1.5;font-weight:400;position:relative;z-index:1}
     .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px;position:relative;z-index:1;padding-bottom:16px}
-    .photo-frame{background:linear-gradient(180deg,rgba(255,248,232,.96) 0%,rgba(255,233,194,.84) 100%);border:2px solid rgba(255,210,125,.98);border-radius:16px;padding:10px;box-shadow:0 12px 26px rgba(20,3,2,.45),inset 0 2px 6px #fff8e8,inset 0 -4px 10px rgba(168,24,18,.24);transition:transform .28s cubic-bezier(.175,.885,.32,1.275),box-shadow .28s ease;position:relative;overflow:visible;cursor:pointer}
+    .photo-frame,.video-frame{background:linear-gradient(180deg,rgba(255,248,232,.96) 0%,rgba(255,233,194,.84) 100%);border:2px solid rgba(255,210,125,.98);border-radius:16px;padding:10px;box-shadow:0 12px 26px rgba(20,3,2,.45),inset 0 2px 6px #fff8e8,inset 0 -4px 10px rgba(168,24,18,.24);transition:transform .28s cubic-bezier(.175,.885,.32,1.275),box-shadow .28s ease;position:relative;overflow:visible}
+    .photo-frame{cursor:pointer}
     .photo-frame::before{content:'';position:absolute;top:10px;left:10px;right:10px;height:96px;background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.05) 100%);border-radius:11px 11px 55% 55% / 11px 11px 28% 28%;pointer-events:none;z-index:2}
-    .photo-frame:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 34px rgba(217,78,31,.45),inset 0 2px 7px #fff8e8}
-    .photo-frame:hover::after{bottom:-24px;background:linear-gradient(180deg,rgba(255,210,125,.7) 0%,rgba(217,78,31,.32) 62%,transparent 100%)}
+    .photo-frame:hover,.video-frame:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 34px rgba(217,78,31,.45),inset 0 2px 7px #fff8e8}
+    .photo-frame:hover::after,.video-frame:hover::after{bottom:-24px;background:linear-gradient(180deg,rgba(255,210,125,.7) 0%,rgba(217,78,31,.32) 62%,transparent 100%)}
     .photo-frame img{width:100%;height:260px;object-fit:cover;border-radius:11px;display:block;border:1.5px solid rgba(255,210,125,.92);box-shadow:inset 0 1px 4px rgba(255,255,255,.8);background:rgba(61,9,7,.18)}
+    .video-frame video,.video-frame iframe{width:100%;height:260px;object-fit:cover;border-radius:11px;display:block;border:1.5px solid rgba(255,210,125,.92);background:#1a0504;position:relative;z-index:1}
+    .video-expand-btn{margin-top:8px;width:100%;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,210,125,.95);background:linear-gradient(180deg,#d94e1f 0%,#7a0e0b 100%);color:#fff8e8;font-size:.82rem;font-weight:700;cursor:pointer;position:relative;z-index:2}
     .photo-caption{margin-top:8px;font-size:.85rem;color:#3d0907;font-weight:600;text-align:center;position:relative;z-index:1}
     .lightbox{position:fixed;inset:0;background:rgba(20,3,2,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20000}
     .lightbox.open{display:flex}
     .lightbox-box{max-width:780px;width:100%;background:rgba(255,248,232,.97);border:2px solid #ffd27d;border-radius:18px;padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.68),inset 0 2px 7px #fff8e8;text-align:center}
-    .lightbox-box img{max-height:75vh;max-width:100%;width:auto;border-radius:12px;display:block;margin:0 auto}
+    .lightbox-box img,.lightbox-box video{max-height:75vh;max-width:100%;width:auto;border-radius:12px;display:block;margin:0 auto}
     .lightbox-close{margin-top:12px;padding:9px 22px;border-radius:999px;border:2px solid #ffd27d;background:linear-gradient(180deg,#d94e1f 0%,#6e0c09 100%);color:#fff8e8;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(61,9,7,.48)}
     .spotify-container{margin-top:16px;border-radius:14px;overflow:hidden;border:3px solid rgba(255,210,125,.92);box-shadow:0 12px 28px rgba(20,3,2,.45),inset 0 1px 4px rgba(255,255,255,.9);position:relative;z-index:1}
     .cta-section{text-align:center;padding:40px 20px;overflow:visible}
@@ -151,7 +155,12 @@
           <div class="card"><h3>Respiração &amp; Presença</h3><p>Acompanhamento de respiração, som e entrega corporal em um espaço seguro e acolhedor.</p></div>
           <div class="card"><h3>Integração Emocional</h3><p>Tempo de pausa e aterramento após a vivência para integrar sensações e percepções.</p></div>
         </div>
+
+        <h3 class="media-heading">Imagens da Kundalini</h3>
         <div class="gallery-grid" id="kundaliniGallery"></div>
+
+        <h3 class="media-heading">Vídeos da Kundalini</h3>
+        <div class="gallery-grid" id="kundaliniVideos"></div>
       </div>
 
       <div class="cta-section">
@@ -165,7 +174,8 @@
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-box">
-      <img id="lightboxImg" src="" alt="">
+      <img id="lightboxImg" src="" alt="" style="display:none;">
+      <video id="lightboxVideo" src="" controls style="display:none;"></video>
       <p class="photo-caption" id="lightboxCaption"></p>
       <button type="button" class="lightbox-close" id="lightboxClose">Fechar</button>
     </div>
@@ -196,8 +206,10 @@
     const windowsMenu = document.getElementById('windowsMenu');
     const intuidanseGalleryEl = document.getElementById('intuidanseGallery');
     const kundaliniGalleryEl = document.getElementById('kundaliniGallery');
+    const kundaliniVideosEl = document.getElementById('kundaliniVideos');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxVideo = document.getElementById('lightboxVideo');
     const lightboxCaption = document.getElementById('lightboxCaption');
     const fallbackImg = 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80';
 
@@ -212,13 +224,31 @@
       ['IMG_9896.jpg','Ritmo, gesto e liberdade'],['IMG_9954.jpg','Encerramento e celebração do círculo']
     ];
 
+    // Troque os nomes das fotos da Kundalini pelos arquivos que você quiser usar
     const kundaliniPhotos = [
-      [fallbackImg, 'Entrega, respiração e expansão energética'],
-      [fallbackImg, 'Acolhimento e conexão sutil em sessão'],
-      [fallbackImg, 'Integração corporal e silêncio interior']
+      ['IMG_0215.jpg', 'Entrega, respiração e expansão energética'],
+      ['IMG_0306.jpg', 'Acolhimento e conexão sutil em sessão'],
+      ['IMG_0312.jpg', 'Integração corporal e silêncio interior']
     ];
 
-    function resolveImgSrc(file) {
+    // Configure seus vídeos da Kundalini:
+    // - tipo: 'mp4' -> suba o arquivo .mp4 no repositório (ex.: 'kundalini-1.mp4')
+    // - tipo: 'youtube' -> troque 'SEU_ID_DO_VIDEO' pelo ID real do vídeo no YouTube
+    const kundaliniVideos = [
+      {
+        tipo: 'mp4',
+        src: 'kundalini-1.mp4',
+        poster: 'IMG_0215.jpg',
+        titulo: 'Vivência Kundalini — Vídeo em MP4'
+      },
+      {
+        tipo: 'youtube',
+        youtubeId: 'SEU_ID_DO_VIDEO',
+        titulo: 'Prática e respiração — YouTube'
+      }
+    ];
+
+    function resolveMediaSrc(file) {
       if (!file) return fallbackImg;
       if (/^https?:\/\//i.test(file) || file.startsWith('./') || file.startsWith('/')) {
         return file;
@@ -248,11 +278,42 @@
     function renderGallery(container, items) {
       if (!container) return;
       container.innerHTML = items.map(([file, title]) => {
-        const src = resolveImgSrc(file);
+        const src = resolveMediaSrc(file);
         return `
           <div class="photo-frame" data-file="${src}" data-title="${title}">
             <img src="${src}" data-src="${src}" alt="${title}" decoding="async" onerror="this.onerror=null;this.src='${fallbackImg}'">
             <p class="photo-caption">${title}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVideos(container, items) {
+      if (!container) return;
+      container.innerHTML = items.map(item => {
+        if (item.tipo === 'youtube') {
+          return `
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/${item.youtubeId}"
+                title="${item.titulo}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+              <p class="photo-caption">${item.titulo}</p>
+            </div>
+          `;
+        }
+        const videoSrc = resolveMediaSrc(item.src);
+        const posterSrc = resolveMediaSrc(item.poster || fallbackImg);
+        return `
+          <div class="video-frame">
+            <video controls preload="metadata" poster="${posterSrc}">
+              <source src="${videoSrc}" type="video/mp4">
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+            <button type="button" class="video-expand-btn" data-video="${videoSrc}" data-title="${item.titulo}">Ampliar vídeo</button>
+            <p class="photo-caption">${item.titulo}</p>
           </div>
         `;
       }).join('');
@@ -264,12 +325,17 @@
 
     renderGallery(intuidanseGalleryEl, intuidansePhotos);
     renderGallery(kundaliniGalleryEl, kundaliniPhotos);
+    renderVideos(kundaliniVideosEl, kundaliniVideos);
 
     function handleGalleryClick(e) {
       const card = e.target.closest('.photo-frame');
       if (!card) return;
+      lightboxVideo.pause();
+      lightboxVideo.style.display = 'none';
+      lightboxVideo.src = '';
       lightboxImg.src = card.dataset.file;
       lightboxImg.alt = card.dataset.title;
+      lightboxImg.style.display = 'block';
       lightboxCaption.textContent = card.dataset.title;
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
@@ -278,7 +344,27 @@
     intuidanseGalleryEl.addEventListener('click', handleGalleryClick);
     kundaliniGalleryEl.addEventListener('click', handleGalleryClick);
 
-    function closeLightbox() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); }
+    kundaliniVideosEl.addEventListener('click', e => {
+      const btn = e.target.closest('.video-expand-btn');
+      if (!btn) return;
+      lightboxImg.style.display = 'none';
+      lightboxImg.src = '';
+      lightboxVideo.src = btn.dataset.video;
+      lightboxVideo.style.display = 'block';
+      lightboxCaption.textContent = btn.dataset.title;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightboxVideo.play().catch(() => {});
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxVideo.pause();
+      lightboxVideo.src = '';
+      lightboxVideo.style.display = 'none';
+      lightboxImg.style.display = 'none';
+    }
     document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
   </script>
