@@ -212,18 +212,14 @@
       ['IMG_9896.jpg','Ritmo, gesto e liberdade'],['IMG_9954.jpg','Encerramento e celebração do círculo']
     ];
 
-    // Troque os nomes das fotos da Kundalini pelos arquivos que você quiser usar
+    // Coloque aqui APENAS os nomes das fotos próprias da Kundalini (sem repetir fotos do IntuiDanse)
     const kundaliniPhotos = [
-      ['IMG_0215.jpg', 'Entrega, respiração e expansão energética'],
-      ['IMG_0306.jpg', 'Acolhimento e conexão sutil em sessão'],
-      ['IMG_0312.jpg', 'Integração corporal e silêncio interior']
+      // ['kundalini-1.jpg', 'Ativação energética e fluxo vital'],
+      // ['kundalini-2.jpg', 'Respiração consciente e presença']
     ];
 
-    // Configure seus vídeos da Kundalini:
-    // - tipo: 'mp4' -> suba o arquivo .mp4 no repositório (ex.: 'kundalini-1.mp4')
-    // - tipo: 'youtube' -> troque 'SEU_ID_DO_VIDEO' pelo ID real do vídeo no YouTube
     const kundaliniVideos = [
-      { tipo:'mp4', src:'kundalini-1.mp4', poster:'IMG_0215.jpg', titulo:'Vivência Kundalini — Vídeo em MP4' },
+      { tipo:'mp4', src:'kundalini-1.mp4', poster:'', titulo:'Vivência Kundalini — Vídeo em MP4' },
       { tipo:'youtube', youtubeId:'SEU_ID_DO_VIDEO', titulo:'Prática e respiração — YouTube' }
     ];
 
@@ -248,6 +244,10 @@
 
     function renderGallery(container, items) {
       if (!container) return;
+      if (!items.length) {
+        container.innerHTML = '<p style="color:#ffe49e;text-align:center;grid-column:1/-1">Em breve novas fotos da vivência de Kundalini por aqui.</p>';
+        return;
+      }
       container.innerHTML = items.map(([file, title]) => {
         const src = resolveMediaSrc(file);
         return `<div class="photo-frame" data-file="${src}" data-title="${title}"><img src="${src}" data-src="${src}" alt="${title}" decoding="async" onerror="this.onerror=null;this.src='${fallbackImg}'"><p class="photo-caption">${title}</p></div>`;
@@ -261,8 +261,8 @@
           return `<div class="video-frame"><iframe src="https://www.youtube.com/embed/${item.youtubeId}" title="${item.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="photo-caption">${item.titulo}</p></div>`;
         }
         const videoSrc = resolveMediaSrc(item.src);
-        const posterSrc = resolveMediaSrc(item.poster || fallbackImg);
-        return `<div class="video-frame"><video controls preload="metadata" poster="${posterSrc}"><source src="${videoSrc}" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><button type="button" class="video-expand-btn" data-video="${videoSrc}" data-title="${item.titulo}">Ampliar vídeo</button><p class="photo-caption">${item.titulo}</p></div>`;
+        const posterAttr = item.poster ? ` poster="${resolveMediaSrc(item.poster)}"` : '';
+        return `<div class="video-frame"><video controls preload="metadata"${posterAttr}><source src="${videoSrc}" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video><button type="button" class="video-expand-btn" data-video="${videoSrc}" data-title="${item.titulo}">Ampliar vídeo</button><p class="photo-caption">${item.titulo}</p></div>`;
       }).join('');
     }
 
